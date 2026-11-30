@@ -57,9 +57,9 @@ class Sipariş:
         for i in Sipariş.sipariş_listesi:
             print(i.__dict__)
 
-
-
-
+    @classmethod
+    def sipariş_sil(cls):
+        Sipariş.sipariş_listesi.pop(Sipariş.index)
 
 
 
