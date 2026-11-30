@@ -1,6 +1,6 @@
 
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk , messagebox
 from typing import List
 
 from SİPARİŞ_CLASSI import Sipariş
@@ -483,3 +483,7 @@ class Ana_ekran:
         for değişken , değer , in zip(self.değişkenler_listesi , değerler_listesi):
             değişken.set(değer)
         self.sipariş_index_label.config(text = f"{Sipariş.index + 1} / {len(Sipariş.sipariş_listesi)}")
+
+    def silme_onayı(self):
+        cevap = messagebox.askyesno("DİKKAT"  , "Görüntülenen Siparişi Silmek İstiyor musunuz?")
+        return cevap

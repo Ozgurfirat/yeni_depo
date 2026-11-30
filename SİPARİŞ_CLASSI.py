@@ -51,3 +51,7 @@ class Sipariş:
 
         ad = fake.name()
         print(ad)
+
+    @classmethod
+    def sipariş_sil(self):
+        Sipariş.sipariş_listesi.pop(Sipariş.index)
