@@ -98,6 +98,11 @@ class Ana_ekran:
             bg=self.arka_plan
         )
 
+        self.sipariş_index_label = self.label_oluştur(self.ekran , f"{Sipariş.index + 1} / {len(Sipariş.sipariş_listesi)}" , 1 , 0)
+        self.sipariş_index_label.grid_configure(columnspan = 2 , sticky = tk.EW)
+
+
+
         # GELEN MALZEME ÇERÇEVESİ
         self.gelen_çerçeve = tk.LabelFrame(
             self.ekran,
@@ -113,7 +118,7 @@ class Ana_ekran:
         )
 
         self.gelen_çerçeve.grid(
-            row=1, column=0, padx=20, pady=15,
+            row=2, column=0, padx=20, pady=15,
             ipadx=10, ipady=10, sticky=tk.NSEW
         )
 
@@ -202,7 +207,7 @@ class Ana_ekran:
         )
 
         self.giden_çerçeve.grid(
-            row=1, column=1, padx=20, pady=15,
+            row=2, column=1, padx=20, pady=15,
             ipadx=10, ipady=10, sticky=tk.NSEW
         )
 
@@ -307,11 +312,13 @@ class Ana_ekran:
         )
 
         tuş_çerçevesi.grid(
-            row=2, column=0, columnspan=2,
+            row=3, column=0, columnspan=2,
             padx=20, pady=15, sticky=tk.EW
         )
 
+        tuş_çerçevesi.grid_columnconfigure((0, 0), weight=1)
         tuş_çerçevesi.grid_columnconfigure((0, 1), weight=1)
+
 
         self.geri_tuşu = self.tuş_oluştur(
             tuş_çerçevesi, "◀  Geri", 0, 0
@@ -461,13 +468,36 @@ class Ana_ekran:
         if Sipariş.index > 0 : # index 0 değil ise azalt
             Sipariş.index -= 1
             print(Sipariş.index)
+            self.sipariş_görüntüle(Sipariş.sipariş_listesi[Sipariş.index])
 
     def ileri(self):
         if Sipariş.index < len(Sipariş.sipariş_listesi) - 1 : # index son elemanın indeksine eşit değil ise arrtır
             Sipariş.index += 1
             print(Sipariş.index)
+            self.sipariş_görüntüle(Sipariş.sipariş_listesi[Sipariş.index])
 
-    def sipariş_görüntüle(self):
-        for değişken in self.değişkenler_listesi: #
-            değişken.set("")
+    def sipariş_görüntüle(self , sipariş):
+        değerler_listesi = list(sipariş.__dict__.values())
+        print(f"DEĞERLER LİSTESİ: {değerler_listesi}")
+        for değişken  ,değer in zip(self.değişkenler_listesi , değerler_listesi): #
+            değişken.set(değer)
+        self.sipariş_index_label.config(text = f"{Sipariş.index + 1} / {len(Sipariş.sipariş_listesi)}")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

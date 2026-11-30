@@ -1,4 +1,8 @@
 
+from datetime import date, timedelta
+
+from faker import Faker
+import random
 
 class Sipariş:
     index = 0
@@ -27,5 +31,43 @@ class Sipariş:
         self.karşı_sorumlu_iletişim = karşı_sorumlu_iletişim
         self.sipariş_durumu = False
         Sipariş.sipariş_listesi.append(self) # her oluşlan siparişi listeye ekle
+
+    @classmethod
+    def sipariş_üret(cls , sipariş_adeti):
+        hammade_listesi = ["Bakır", "Demir", "Çelik", "Aluminyum","Galvaniz", "Krom", "Siyah Demir"]
+        mlz_türü_listesi = ["Sac", "Boru", "Profil", "Oksijen Kesim", "Lazer Kesim"]
+        fake = Faker("tr_TR")
+        for i in range(sipariş_adeti):
+            t = random.randint(1, 6)
+            gün = random.randint(5,10)
+            s1 = Sipariş(random.choice(hammade_listesi) ,
+                         random.choice(mlz_türü_listesi) ,
+                         random.choice(mlz_türü_listesi) ,
+                         t ,
+                         t ,
+                         date.today() ,
+                         date.today() + timedelta(days = gün) ,
+                         fake.name() ,   # -yerel sorumlu adı
+                         fake.phone_number() , # yerel sorumlı no
+                         fake.name(),  # karşı sorumlu adı
+                         fake.phone_number(), # karşı sorumlu no
+                         )
+
+
+        for i in Sipariş.sipariş_listesi:
+            print(i.__dict__)
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
