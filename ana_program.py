@@ -8,6 +8,7 @@ def açılış_işlemleri():
     Uygulama.sipariş_görüntüle(Sipariş.sipariş_listesi[Sipariş.index])
     Uygulama.sil_tuşu.config(command = kayıt_sil)
     Uygulama.ekle_tuşu.config(command = kayıt_ekle)
+    Uygulama.güncelle_tuşu.config(command = kayıt_güncelle)
 
 
 def kayıt_sil():
@@ -19,8 +20,19 @@ def kayıt_sil():
 def kayıt_ekle():
     pass
 
+def kayıt_güncelle():
+    # print(Sipariş.sipariş_listesi[Sipariş.index].__dict__.items())
+    # ekranda görünen siparişe ait tüm verilerin sözlüğünü listeye çevirir
+    değerler_listesi = list(Sipariş.sipariş_listesi[Sipariş.index].__dict__.keys())
+    ekrandan_okunanlar = []
+    for okunan in Uygulama.değişkenler_listesi:
+        ekrandan_okunanlar.append(okunan.get())
 
-
+    # print(f"EKRANDAN OKUNAN VERİLERİN LİSTESİ: {ekrandan_okunanlar}")
+    # print("____________________________________")
+    for  yeni_değer , anahtar in zip(ekrandan_okunanlar , değerler_listesi):
+        Sipariş.sipariş_listesi[Sipariş.index].__dict__[anahtar] = yeni_değer
+    Sipariş.sipariş_listesi[Sipariş.index].sipariş_durumu = Uygulama.iş_durumu_değ.get()
 
 if __name__ == "__main__":
 
