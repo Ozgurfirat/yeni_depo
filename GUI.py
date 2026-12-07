@@ -220,7 +220,7 @@ class Ana_ekran:
         self.gdn_mlz_türü_combo = ttk.Combobox(
             self.giden_çerçeve,
             values=self.mlz_türü_listesi,
-            textvariable=self.gln_mlz_türü_değ,
+            textvariable=self.gdn_mlz_türü_değ,
             font=self.k_font,
             style="TCombobox",
             state="readonly",
@@ -466,22 +466,29 @@ class Ana_ekran:
     def geri(self):
         if Sipariş.index > 0: # index 0 değil ise azalt
             Sipariş.index -= 1 #
-            print(Sipariş.index)
+            #print(Sipariş.index)
             self.sipariş_görüntüle(Sipariş.sipariş_listesi[Sipariş.index])
 
     def ileri(self):
         if Sipariş.index < len(Sipariş.sipariş_listesi) -1 : # index son elemanın indeksine eşit değil ise arttır
             Sipariş.index += 1 #
-            print(Sipariş.index)
+            #print(Sipariş.index)
             self.sipariş_görüntüle(Sipariş.sipariş_listesi[Sipariş.index])
 
     def sipariş_görüntüle(self , sipariş):
 
         değerler_listesi = list(sipariş.__dict__.values())
-        print(f"DEĞERLER LİSTESİ : {değerler_listesi}")
+        #print(f"DEĞERLER LİSTESİ : {değerler_listesi}")
 
         for değişken , değer , in zip(self.değişkenler_listesi , değerler_listesi):
             değişken.set(değer)
+
+        if sipariş.sipariş_durumu == True:
+            self.iş_teslim_rdbtn.select()
+            self.devam_rdbtn.deselect()
+        else:
+            self.iş_teslim_rdbtn.deselect()
+            self.devam_rdbtn.select()
         self.sipariş_index_label.config(text = f"{Sipariş.index + 1} / {len(Sipariş.sipariş_listesi)}")
 
     def silme_onayı(self):
